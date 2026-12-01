@@ -113,3 +113,31 @@
         width: 100%;
     }
 }
+.services-page .service-notice {
+    border-radius: 8px;
+    margin: 0 0 25px;
+}
+
+.services-page .service-notice:empty {
+    display: none;
+}
+
+.services-page .service-notice.success {
+    background: #e7f3eb;
+    border: 1px solid #9cc7a9;
+    color: #225c35;
+    font-weight: bold;
+    padding: 16px;
+}
+
+.services-page .service-notice.error {
+    background: #fff0f1;
+    border: 1px solid #d99ba5;
+    color: var(--red);
+    padding: 16px;
+}
+
+.services-page .service-notice.pending {
+    background: white;
+    padding: 16px;
+}

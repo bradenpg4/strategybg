@@ -32,3 +32,44 @@
     outline: 3px solid var(--gold);
     outline-offset: 3px;
 }
+.service-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.service-card-actions button {
+    background: white;
+    border: 1px solid #777;
+    border-radius: 7px;
+    color: var(--headings);
+    cursor: pointer;
+    flex: 1;
+    font: inherit;
+    font-weight: bold;
+    min-height: 44px;
+    padding: 10px;
+}
+
+.service-card-actions .service-edit-button:hover {
+    background: var(--background);
+}
+
+.service-card-actions .service-delete-button {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.service-card-actions .service-delete-button:hover {
+    background: #fff0f1;
+}
+
+.service-card-actions button:disabled {
+    cursor: wait;
+    opacity: .5;
+}
+
+.service-card-actions button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}

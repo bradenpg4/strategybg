@@ -7,7 +7,10 @@ function ServiceCard({
     audience,
     description,
     image,
-    onViewDetails
+    onViewDetails,
+    onEdit,
+    onDelete,
+    busy
 }) {
     return (
         <article className="service-card">
@@ -35,6 +38,28 @@ function ServiceCard({
                 >
                     View Details →
                 </button>
+
+                <div className="service-card-actions">
+                    <button
+                        type="button"
+                        className="service-edit-button"
+                        aria-label={`Edit ${title}`}
+                        onClick={onEdit}
+                        disabled={busy}
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        className="service-delete-button"
+                        aria-label={`Delete ${title}`}
+                        onClick={onDelete}
+                        disabled={busy}
+                    >
+                        Delete
+                    </button>
+                </div>
             </div>
         </article>
     );

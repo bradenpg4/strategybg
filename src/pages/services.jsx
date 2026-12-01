@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { API_BASE } from "../api";
 import ServiceCard from "../components/service-card";
 import ServiceForm from "../components/service-form";
@@ -10,7 +10,24 @@ function Services() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [attempt, setAttempt] = useState(0);
-    const [selectedService, setSelectedService] = useState(null);
+
+    const [selectedId, setSelectedId] = useState(null);
+    const [editingId, setEditingId] = useState(null);
+    const [busy, setBusy] = useState(false);
+    const [notice, setNotice] = useState({
+        type: "",
+        message: ""
+    });
+
+    const mutationLock = useRef(false);
+
+    const selectedService = services.find(
+        (service) => service._id === selectedId
+    ) || null;
+
+    const editingService = services.find(
+        (service) => service._id === editingId
+    ) || null;
 
     useEffect(() => {
         const controller = new AbortController();
@@ -45,9 +62,7 @@ function Services() {
                 }
             } catch {
                 if (active) {
-                    setError(
-                        "Services could not load. Please try again."
-                    );
+                    setError("Services could not load. Please try again.");
                 }
             } finally {
                 clearTimeout(timeout);
@@ -67,12 +82,140 @@ function Services() {
         };
     }, [attempt]);
 
-    function handleServiceAdded(newService) {
-        // Update the list immediately without reloading.
-        setServices((currentServices) => [
-            ...currentServices,
-            newService
-        ]);
+    function handleEdit(service) {
+        if (mutationLock.current) return;
+
+        setEditingId(service._id);
+        setNotice({ type: "", message: "" });
+    }
+
+    async function handleSave(values) {
+        if (mutationLock.current) {
+            return {
+                success: false,
+                message: "Please wait for the current request."
+            };
+        }
+
+        mutationLock.current = true;
+        setBusy(true);
+        setNotice({ type: "", message: "" });
+
+        const isEditing = Boolean(editingService);
+
+        const url = isEditing
+            ? `${API_BASE}/api/services/${editingService._id}`
+            : `${API_BASE}/api/services`;
+
+        try {
+            const response = await fetch(url, {
+                method: isEditing ? "PUT" : "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(values)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                return {
+                    success: false,
+                    message: result.message || "The service could not be saved.",
+                    errors: result.errors || {}
+                };
+            }
+
+            setServices((currentServices) =>
+                isEditing
+                    ? currentServices.map((service) =>
+                        service._id === result.service._id
+                            ? result.service
+                            : service
+                    )
+                    : [...currentServices, result.service]
+            );
+
+            setEditingId(null);
+
+            setNotice({
+                type: "success",
+                message: isEditing
+                    ? "Service updated successfully."
+                    : "Service added successfully."
+            });
+
+            return { success: true };
+        } catch {
+            return {
+                success: false,
+                message:
+                    "Could not confirm the save. Check the list before trying again."
+            };
+        } finally {
+            mutationLock.current = false;
+            setBusy(false);
+        }
+    }
+
+    async function handleDelete(service) {
+        if (mutationLock.current) return;
+
+        const confirmed = window.confirm(
+            `Delete "${service.title}"?`
+        );
+
+        if (!confirmed) return;
+
+        mutationLock.current = true;
+        setBusy(true);
+
+        setNotice({
+            type: "pending",
+            message: "Deleting service…"
+        });
+
+        try {
+            const response = await fetch(
+                `${API_BASE}/api/services/${service._id}`,
+                { method: "DELETE" }
+            );
+
+            const result = await response.json();
+
+            if (response.status !== 200 || !result.success) {
+                throw new Error(
+                    result.message || "The service could not be deleted."
+                );
+            }
+
+            setServices((currentServices) =>
+                currentServices.filter(
+                    (item) => item._id !== result.deletedId
+                )
+            );
+
+            if (editingId === result.deletedId) {
+                setEditingId(null);
+            }
+
+            if (selectedId === result.deletedId) {
+                setSelectedId(null);
+            }
+
+            setNotice({
+                type: "success",
+                message: "Service deleted successfully."
+            });
+        } catch (error) {
+            setNotice({
+                type: "error",
+                message: error.message || "Could not confirm deletion."
+            });
+        } finally {
+            mutationLock.current = false;
+            setBusy(false);
+        }
     }
 
     return (
@@ -81,13 +224,12 @@ function Services() {
                 <div className="content columns">
                     <div>
                         <p className="eyebrow">Our Services</p>
-
                         <h2>Services Designed for Real Progress</h2>
 
                         <p>
-                            Focused support for leaders who are ready to
-                            strengthen their organizations and move from
-                            challenge to action.
+                            Focused support for leaders ready to
+                            strengthen their organizations and move
+                            from challenge to action.
                         </p>
                     </div>
 
@@ -101,12 +243,18 @@ function Services() {
             <section className="json-services">
                 <div className="content">
                     <p className="eyebrow">How We Can Help</p>
-
                     <h2>Explore Our Services</h2>
 
                     <p className="section-intro">
-                        Explore our services and select View Details
-                        to learn more about each offering.
+                        Explore service details, update an offering,
+                        or add something new below.
+                    </p>
+
+                    <p
+                        className={`service-notice ${notice.type}`}
+                        role="status"
+                    >
+                        {notice.message}
                     </p>
 
                     {loading && (
@@ -133,7 +281,7 @@ function Services() {
                     )}
 
                     {!loading && !error && services.length === 0 && (
-                        <p>No services are available right now.</p>
+                        <p>No services yet. Add one using the form below.</p>
                     )}
 
                     {!loading && !error && (
@@ -143,9 +291,12 @@ function Services() {
                                     key={service._id}
                                     {...service}
                                     image={`${API_BASE}/${service.image}`}
+                                    busy={busy}
                                     onViewDetails={() =>
-                                        setSelectedService(service)
+                                        setSelectedId(service._id)
                                     }
+                                    onEdit={() => handleEdit(service)}
+                                    onDelete={() => handleDelete(service)}
                                 />
                             ))}
                         </div>
@@ -154,7 +305,13 @@ function Services() {
             </section>
 
             {!loading && !error && (
-                <ServiceForm onAdded={handleServiceAdded} />
+                <ServiceForm
+                    key={editingId ?? "new-service"}
+                    service={editingService}
+                    onSave={handleSave}
+                    onCancel={() => setEditingId(null)}
+                    busy={busy}
+                />
             )}
 
             <section className="services-callout">
@@ -162,8 +319,8 @@ function Services() {
                     <h2>Let’s Build a Strategy That Works</h2>
 
                     <p>
-                        Start a conversation about the support your
-                        organization needs most.
+                        Start a conversation about the support
+                        your organization needs most.
                     </p>
 
                     <a className="button gold-button" href="#/contacts">
@@ -174,7 +331,7 @@ function Services() {
 
             <ServiceDetails
                 service={selectedService}
-                onClose={() => setSelectedService(null)}
+                onClose={() => setSelectedId(null)}
             />
         </main>
     );
