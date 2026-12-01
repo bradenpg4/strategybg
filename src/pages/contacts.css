@@ -92,3 +92,21 @@
     flex: 1;
     padding: 30px;
 }
+.contacts-page .contact-map {
+    padding-bottom: 70px;
+}
+
+.contacts-page .contact-map iframe {
+    border: 0;
+    border-radius: 14px;
+    display: block;
+    height: 380px;
+    margin-top: 24px;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .contacts-page .contact-map iframe {
+        height: 280px;
+    }
+}

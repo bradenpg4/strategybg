@@ -10,6 +10,7 @@ import Insights from "./pages/insights";
 import Contacts from "./pages/contacts";
 import StrategicPlanning from "./pages/strategic-planning";
 import QuickFixes from "./pages/quick-fixes";
+import { Toaster } from "react-hot-toast";
 
 const pages = {
     home: { component: Home, title: "Home" },
@@ -46,6 +47,7 @@ function App() {
 
     return (
         <div className="site-app">
+            <Toaster position="top-right" toastOptions={{ duration: 5000 }} />
             <Header currentPage={pageName || "home"} />
             {Page ? <Page /> : (
                 <main className="not-found content">

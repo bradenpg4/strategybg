@@ -1,6 +1,7 @@
 import "./home.css";
 import InfoCard from "../components/info-card";
 import PreviewCard from "../components/preview-card";
+import Slideshow from "../components/slideshow";
 
 function Home() {
     return (
@@ -27,7 +28,7 @@ function Home() {
                         </p>
                     </div>
                     <div className="hero-image">
-                        <img src={process.env.PUBLIC_URL + "/images/image-000.jpg"} alt="Business leaders discussing strategy" />
+                        <Slideshow />
                     </div>
                 </div>
             </section>

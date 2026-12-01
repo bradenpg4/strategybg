@@ -1,0 +1,53 @@
+.strategy-slideshow {
+    background: #701321;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px #0003;
+}
+
+.home-page .hero-image .strategy-slideshow img {
+    border-radius: 0;
+    height: 340px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.strategy-slideshow .slide-caption {
+    font-weight: bold;
+    margin: 0;
+    padding: 18px;
+    text-align: center;
+}
+
+.slide-controls {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 0 14px 16px;
+}
+
+.slide-controls button {
+    background: transparent;
+    border: 1px solid white;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    min-height: 44px;
+    padding: 10px;
+}
+
+.slide-controls button:hover {
+    background: #ffffff25;
+}
+
+.slide-controls span {
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .home-page .hero-image .strategy-slideshow img {
+        height: 250px;
+    }
+}

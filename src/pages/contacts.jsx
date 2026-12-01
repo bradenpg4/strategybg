@@ -1,4 +1,5 @@
 import "./contacts.css";
+import ContactForm from "../components/contact-form";
 
 
 function Contacts() {
@@ -45,17 +46,24 @@ function Contacts() {
                         </p>
                     </div>
                     <aside className="contact-panel">
-                        <h3>
-                            Let’s Start a Conversation
-                        </h3>
-                        <p>
-                            Email us about your organization and the challenges you would like to discuss.
-                        </p>
-                        <a className="button gold-button" href="mailto:hello@strategybridgegroup.com">
-                            Email Us
-                        </a>
+                        <ContactForm />
                     </aside>
                 </div>
+            </section>
+            <section className="contact-map content">
+                <h2>Connect With Us</h2>
+                <p>
+                    Explore the Columbia, South Carolina area.
+                    Contact us to arrange a conversation.
+                </p>
+
+                <iframe
+                    title="Map of Columbia, South Carolina"
+                    src="https://maps.google.com/maps?q=Columbia%2C%20South%20Carolina&z=11&output=embed"
+                    loading="lazy"
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                />
             </section>
         </main>
     );
