@@ -1,56 +1,129 @@
+import { useEffect, useState } from "react";
 import "./services.css";
 import ServiceCard from "../components/service-card";
 
+const API_BASE = "https://thestrategybg-backend.onrender.com";
+
 function Services() {
+    const [services, setServices] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const controller = new AbortController();
+        let active = true;
+
+        async function fetchServices() {
+            try {
+                const response = await fetch(
+                    `${API_BASE}/api/services`,
+                    { signal: controller.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load services");
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data)) {
+                    throw new Error("Unexpected server response");
+                }
+
+                if (active) {
+                    setServices(data);
+                }
+            } catch {
+                if (active) {
+                    setError(
+                        "Services could not load. Please refresh to try again."
+                    );
+                }
+            } finally {
+                if (active) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        fetchServices();
+
+        return () => {
+            active = false;
+            controller.abort();
+        };
+    }, []);
+
     return (
         <main className="services-page" id="main-content">
             <section className="services-hero">
                 <div className="content columns">
                     <div>
-                        <p className="eyebrow">
-                            Our Services
-                        </p>
-                        <h2>
-                            Services Designed for Real Progress
-                        </h2>
+                        <p className="eyebrow">Our Services</p>
+
+                        <h2>Services Designed for Real Progress</h2>
+
                         <p>
-                            Focused support for leaders who are ready to strengthen their organizations and move from challenge to action.
+                            Focused support for leaders who are ready to
+                            strengthen their organizations and move from
+                            challenge to action.
                         </p>
                     </div>
-                    <img src={process.env.PUBLIC_URL + "/images/image-006.jpg"} alt="Business leader leading a strategy meeting" />
+
+                    <img
+                        src={`${process.env.PUBLIC_URL}/images/image-006.jpg`}
+                        alt="Business leader leading a strategy meeting"
+                    />
                 </div>
             </section>
+
             <section className="json-services">
                 <div className="content">
-                    <p className="eyebrow">
-                        How We Can Help
-                    </p>
-                    <h2>
-                        Explore Our Services
-                    </h2>
+                    <p className="eyebrow">How We Can Help</p>
+
+                    <h2>Explore Our Services</h2>
+
                     <p className="section-intro">
-                        Explore the focused support we provide for leaders and organizations ready to move forward.
+                        Explore the focused support we provide for leaders
+                        and organizations ready to move forward.
                     </p>
-                    <div className="json-services-grid">
-                        <ServiceCard title="Strategic Planning" category="Strategy" duration="4-8 weeks" audience="Business owners and leadership teams" description="Create a focused plan that connects goals, priorities, and practical next steps." image="images/image-008.jpg" />
-                        <ServiceCard title="Organizational Improvement" category="Operations" duration="6-10 weeks" audience="Organizations improving internal systems" description="Identify process challenges and improve the systems that support your team." image="images/image-012.jpg" />
-                        <ServiceCard title="Leadership Development" category="Leadership" duration="Ongoing support" audience="New and experienced leaders" description="Build confidence, communication, and decision-making skills for leaders." image="images/image-010.jpg" />
-                        <ServiceCard title="Team Alignment" category="Teams" duration="3-6 weeks" audience="Teams needing stronger collaboration" description="Help teams establish shared priorities, responsibilities, and ways of working." image="images/image-014.jpg" />
-                        <ServiceCard title="Process Review" category="Operations" duration="2-4 weeks" audience="Teams with inefficient workflows" description="Review workflows to locate bottlenecks and opportunities for improvement." image="images/image-006.jpg" />
-                        <ServiceCard title="Goal Setting Workshops" category="Strategy" duration="1-2 sessions" audience="Leadership teams" description="Bring leadership teams together to define meaningful and measurable goals." image="images/image-004.jpg" />
-                        <ServiceCard title="Change Management Support" category="Leadership" duration="Based on your needs" audience="Organizations navigating change" description="Guide leaders and teams through organizational change with clarity and care." image="images/image-002.jpg" />
-                        <ServiceCard title="Progress Measurement" category="Performance" duration="2-5 weeks" audience="Organizations measuring results" description="Create simple ways to track results, accountability, and meaningful progress." image="images/image-016.jpg" />
-                    </div>
+
+                    {loading && (
+                        <p role="status">
+                            Loading services… The server may take a moment
+                            to wake up.
+                        </p>
+                    )}
+
+                    {error && <p role="alert">{error}</p>}
+
+                    {!loading && !error && services.length === 0 && (
+                        <p>No services are available right now.</p>
+                    )}
+
+                    {!loading && !error && (
+                        <div className="json-services-grid">
+                            {services.map((service) => (
+                                <ServiceCard
+                                    key={service._id}
+                                    {...service}
+                                    image={`${API_BASE}/${service.image}`}
+                                />
+                            ))}
+                        </div>
+                    )}
                 </div>
             </section>
+
             <section className="services-callout">
                 <div className="content">
-                    <h2>
-                        Let’s Build a Strategy That Works
-                    </h2>
+                    <h2>Let’s Build a Strategy That Works</h2>
+
                     <p>
-                        Start a conversation about the support your organization needs most.
+                        Start a conversation about the support your
+                        organization needs most.
                     </p>
+
                     <a className="button gold-button" href="#/contacts">
                         Book a Consultation
                     </a>
