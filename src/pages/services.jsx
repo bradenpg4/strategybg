@@ -1,19 +1,29 @@
 import { useEffect, useState } from "react";
-import "./services.css";
+import { API_BASE } from "../api";
 import ServiceCard from "../components/service-card";
-
-const API_BASE = "https://thestrategybg-backend.onrender.com";
+import ServiceForm from "../components/service-form";
+import ServiceDetails from "../components/service-details";
+import "./services.css";
 
 function Services() {
     const [services, setServices] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [attempt, setAttempt] = useState(0);
+    const [selectedService, setSelectedService] = useState(null);
 
     useEffect(() => {
         const controller = new AbortController();
         let active = true;
 
+        const timeout = setTimeout(() => {
+            controller.abort();
+        }, 90000);
+
         async function fetchServices() {
+            setLoading(true);
+            setError("");
+
             try {
                 const response = await fetch(
                     `${API_BASE}/api/services`,
@@ -36,10 +46,12 @@ function Services() {
             } catch {
                 if (active) {
                     setError(
-                        "Services could not load. Please refresh to try again."
+                        "Services could not load. Please try again."
                     );
                 }
             } finally {
+                clearTimeout(timeout);
+
                 if (active) {
                     setLoading(false);
                 }
@@ -50,9 +62,18 @@ function Services() {
 
         return () => {
             active = false;
+            clearTimeout(timeout);
             controller.abort();
         };
-    }, []);
+    }, [attempt]);
+
+    function handleServiceAdded(newService) {
+        // Update the list immediately without reloading.
+        setServices((currentServices) => [
+            ...currentServices,
+            newService
+        ]);
+    }
 
     return (
         <main className="services-page" id="main-content">
@@ -84,18 +105,32 @@ function Services() {
                     <h2>Explore Our Services</h2>
 
                     <p className="section-intro">
-                        Explore the focused support we provide for leaders
-                        and organizations ready to move forward.
+                        Explore our services and select View Details
+                        to learn more about each offering.
                     </p>
 
                     {loading && (
                         <p role="status">
-                            Loading services… The server may take a moment
-                            to wake up.
+                            Loading services… The server may take
+                            a moment to wake up.
                         </p>
                     )}
 
-                    {error && <p role="alert">{error}</p>}
+                    {!loading && error && (
+                        <div role="alert">
+                            <p>{error}</p>
+
+                            <button
+                                type="button"
+                                className="button gold-button"
+                                onClick={() =>
+                                    setAttempt((current) => current + 1)
+                                }
+                            >
+                                Try Again
+                            </button>
+                        </div>
+                    )}
 
                     {!loading && !error && services.length === 0 && (
                         <p>No services are available right now.</p>
@@ -108,12 +143,19 @@ function Services() {
                                     key={service._id}
                                     {...service}
                                     image={`${API_BASE}/${service.image}`}
+                                    onViewDetails={() =>
+                                        setSelectedService(service)
+                                    }
                                 />
                             ))}
                         </div>
                     )}
                 </div>
             </section>
+
+            {!loading && !error && (
+                <ServiceForm onAdded={handleServiceAdded} />
+            )}
 
             <section className="services-callout">
                 <div className="content">
@@ -129,6 +171,11 @@ function Services() {
                     </a>
                 </div>
             </section>
+
+            <ServiceDetails
+                service={selectedService}
+                onClose={() => setSelectedService(null)}
+            />
         </main>
     );
 }

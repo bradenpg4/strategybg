@@ -1,0 +1,133 @@
+.service-form-section {
+    background: var(--gray);
+    padding: 70px 0;
+}
+
+.service-form-section > .content {
+    max-width: 1000px;
+}
+
+.service-form-heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.service-form-heading .eyebrow {
+    color: var(--red);
+}
+
+.service-form {
+    background: var(--cards);
+    border-top: 5px solid var(--gold);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px #17171712;
+    padding: 35px;
+}
+
+.service-form fieldset {
+    border: 0;
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+}
+
+.form-legend {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.service-form-grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-field {
+    min-width: 0;
+}
+
+.service-field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.service-field input,
+.service-field select,
+.service-field textarea {
+    background: white;
+    border: 1px solid #777;
+    border-radius: 7px;
+    color: var(--headings);
+    font: inherit;
+    min-height: 46px;
+    padding: 12px;
+    width: 100%;
+}
+
+.service-field textarea {
+    resize: vertical;
+}
+
+.service-field [aria-invalid="true"] {
+    border: 2px solid var(--red);
+}
+
+.service-field :is(input, select, textarea):focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.service-field.field-description,
+.service-field.field-image {
+    grid-column: 1 / -1;
+}
+
+.service-form .field-error {
+    color: var(--red);
+    font-size: .9rem;
+    margin: 7px 0 0;
+}
+
+.service-form .button {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    margin-top: 25px;
+    min-height: 46px;
+}
+
+.service-form .button:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.service-form-status {
+    margin-bottom: 0;
+    min-height: 1.6em;
+}
+
+.service-form-status.success {
+    color: #22633b;
+    font-weight: bold;
+}
+
+.service-form-status.error {
+    color: var(--red);
+}
+
+@media (max-width: 600px) {
+    .service-form {
+        padding: 24px 18px;
+    }
+
+    .service-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-form .button {
+        width: 100%;
+    }
+}
