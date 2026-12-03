@@ -89,7 +89,7 @@ function Services() {
         setNotice({ type: "", message: "" });
     }
 
-    async function handleSave(values) {
+    async function handleSave(formData) {
         if (mutationLock.current) {
             return {
                 success: false,
@@ -110,10 +110,7 @@ function Services() {
         try {
             const response = await fetch(url, {
                 method: isEditing ? "PUT" : "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(values)
+                body: formData
             });
 
             const result = await response.json();
@@ -121,7 +118,8 @@ function Services() {
             if (!response.ok || !result.success) {
                 return {
                     success: false,
-                    message: result.message || "The service could not be saved.",
+                    message:
+                        result.message || "The service could not be saved.",
                     errors: result.errors || {}
                 };
             }

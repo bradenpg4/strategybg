@@ -178,3 +178,33 @@
         width: 100%;
     }
 }
+.service-form .picture-help {
+    color: #555;
+    font-size: .9rem;
+    margin: 10px 0;
+}
+
+.service-form .service-picture-preview {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    display: block;
+    height: 220px;
+    margin-top: 18px;
+    max-width: 420px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.service-form input[type="file"] {
+    padding: 12px;
+}
+
+.service-form input[type="file"]::file-selector-button {
+    background: var(--background);
+    border: 1px solid #777;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+    margin-right: 12px;
+    padding: 8px 12px;
+}

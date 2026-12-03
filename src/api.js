@@ -1,1 +1,1 @@
-export const API_BASE = "https://thestrategybg-backend.onrender.com";
+export const API_BASE = "http://localhost:3001";
