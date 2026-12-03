@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/strategybg/static/css/main.bf343a40.css",
-    "main.js": "/strategybg/static/js/main.fa73cfcf.js",
+    "main.css": "/strategybg/static/css/main.3ec36032.css",
+    "main.js": "/strategybg/static/js/main.ad888f91.js",
     "static/media/image-004.jpg": "/strategybg/static/media/image-004.dba023db4e1925da1e3c.jpg",
     "index.html": "/strategybg/index.html",
-    "main.bf343a40.css.map": "/strategybg/static/css/main.bf343a40.css.map",
-    "main.fa73cfcf.js.map": "/strategybg/static/js/main.fa73cfcf.js.map"
+    "main.3ec36032.css.map": "/strategybg/static/css/main.3ec36032.css.map",
+    "main.ad888f91.js.map": "/strategybg/static/js/main.ad888f91.js.map"
   },
   "entrypoints": [
-    "static/css/main.bf343a40.css",
-    "static/js/main.fa73cfcf.js"
+    "static/css/main.3ec36032.css",
+    "static/js/main.ad888f91.js"
   ]
 }
