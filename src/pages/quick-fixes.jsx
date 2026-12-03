@@ -19,7 +19,7 @@ function QuickFixes() {
             </section>
             <article className="article-content">
                 <div className="content">
-                    <img src={process.env.PUBLIC_URL + "/images/image-012.jpg"} alt="Business leader reviewing a report" />
+                    <img src={process.env.PUBLIC_URL + "/images/quick-fixes-article.png"} alt="Business leader reviewing a report" />
                     <p className="article-introduction">
                         When a challenge appears, it is tempting to move quickly toward the first available answer. But quick fixes often treat the symptom while the real cause continues to affect the organization.
                     </p>

@@ -3,18 +3,18 @@ import "./slideshow.css";
 
 const slides = [
     {
-        image: "image-000.jpg",
-        alt: "Business leaders discussing strategy",
+        image: "hero-discover.png",
+        alt: "A bridge leading toward a city at sunrise",
         caption: "Discover the real challenge."
     },
     {
-        image: "image-004.jpg",
-        alt: "Team working on strategic planning",
+        image: "hero-design.png",
+        alt: "Hands carefully developing an architectural model",
         caption: "Design a practical strategy."
     },
     {
-        image: "image-008.jpg",
-        alt: "Team members working together",
+        image: "implementation.png",
+        alt: "Consultant and supervisor improving a warehouse workflow",
         caption: "Deliver meaningful progress."
     }
 ];

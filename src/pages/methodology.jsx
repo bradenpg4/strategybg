@@ -20,12 +20,12 @@ function Methodology() {
                             Explore the Process
                         </a>
                     </div>
-                    <img src={process.env.PUBLIC_URL + "/images/image-004.jpg"} alt="Business leaders planning together" />
+                    <img src={process.env.PUBLIC_URL + "/images/hero-design.png"} alt="Business leaders planning together" />
                 </div>
             </section>
             <section id="discover" className="methodology-step discover-step">
                 <div className="content columns">
-                    <img src={process.env.PUBLIC_URL + "/images/image-002.jpg"} alt="Leaders reviewing documents together" />
+                    <img src={process.env.PUBLIC_URL + "/images/discovery-research.png"} alt="Leaders reviewing documents together" />
                     <div>
                         <p className="eyebrow">
                             01 - Discover
@@ -54,12 +54,12 @@ function Methodology() {
                         </p>
                         <div className="gold-line"></div>
                     </div>
-                    <img src={process.env.PUBLIC_URL + "/images/image-002.jpg"} alt="Leaders building a business strategy" />
+                    <img src={process.env.PUBLIC_URL + "/images/process-design.png"} alt="Leaders building a business strategy" />
                 </div>
             </section>
             <section className="methodology-step deliver-step">
                 <div className="content columns">
-                    <img src={process.env.PUBLIC_URL + "/images/image-002.jpg"} alt="Leaders turning plans into action" />
+                    <img src={process.env.PUBLIC_URL + "/images/implementation.png"} alt="Leaders turning plans into action" />
                     <div>
                         <p className="eyebrow">
                             03 - Deliver

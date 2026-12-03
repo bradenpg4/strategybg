@@ -232,7 +232,7 @@ function Services() {
                     </div>
 
                     <img
-                        src={`${process.env.PUBLIC_URL}/images/image-006.jpg`}
+                        src={`${process.env.PUBLIC_URL}/images/leadership-workshop.png`}
                         alt="Business leader leading a strategy meeting"
                     />
                 </div>

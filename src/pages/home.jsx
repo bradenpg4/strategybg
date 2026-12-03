@@ -46,7 +46,7 @@ function Home() {
                         </p>
                         <div className="gold-line"></div>
                     </div>
-                    <img src={process.env.PUBLIC_URL + "/images/image-002.jpg"} alt="Team reviewing a business strategy" />
+                    <img src={process.env.PUBLIC_URL + "/images/discovery-research.png"} alt="Team reviewing a business strategy" />
                 </div>
             </section>
             <section className="help-section gray-section">
@@ -96,15 +96,15 @@ function Home() {
                         Practical support for leaders ready to move their organizations forward.
                     </p>
                     <div className="columns service-cards">
-                        <PreviewCard image="images/image-004.jpg" alt="Team working on strategic planning" title="Strategic Planning" href="#/strategic-planning" linkText="Learn More →" description="Create a clear direction that connects your goals, people, and next steps." />
-                        <PreviewCard image="images/image-006.jpg" alt="Team discussing organizational improvement" title="Organizational Improvement" href="#/contacts" linkText="Learn More →" description="Identify process challenges and build better systems for long-term success." />
-                        <PreviewCard image="images/image-008.jpg" alt="Team developing leadership skills" title="Leadership & Team Development" href="#/contacts" linkText="Learn More →" description="Support leaders and teams with clarity, structure, and alignment." />
+                        <PreviewCard image="images/strategic-planning.png" alt="Team working on strategic planning" title="Strategic Planning" href="#/strategic-planning" linkText="Learn More →" description="Create a clear direction that connects your goals, people, and next steps." />
+                        <PreviewCard image="images/organizational-improvement.png" alt="Team discussing organizational improvement" title="Organizational Improvement" href="#/contacts" linkText="Learn More →" description="Identify process challenges and build better systems for long-term success." />
+                        <PreviewCard image="images/leadership-coaching.png" alt="Team developing leadership skills" title="Leadership & Team Development" href="#/contacts" linkText="Learn More →" description="Support leaders and teams with clarity, structure, and alignment." />
                     </div>
                 </div>
             </section>
             <section className="founder">
                 <div className="content columns">
-                    <img src={process.env.PUBLIC_URL + "/images/image-010.jpg"} alt="Founder of The Strategy Bridge Group" />
+                    <img src={process.env.PUBLIC_URL + "/images/founder-workspace.png"} alt="Founder of The Strategy Bridge Group" />
                     <div>
                         <p className="eyebrow">
                             Meet The Founder
@@ -133,9 +133,9 @@ function Home() {
                         Practical perspectives for leaders working through complex challenges.
                     </p>
                     <div className="columns insight-cards">
-                        <PreviewCard image="images/image-012.jpg" alt="Team talking through a strategy problem" title="Why Quick Fixes Often Fail" href="#/quick-fixes" linkText="Read More →" description="A better result begins with understanding the real problem." />
-                        <PreviewCard image="images/image-014.jpg" alt="Team identifying root causes" title="Finding the Root Cause of Team Challenges" href="#/contacts" linkText="Read More →" description="Move beyond surface-level issues to create real team alignment." />
-                        <PreviewCard image="images/image-016.jpg" alt="Team turning strategy into action" title="Turning Strategy Into Action" href="#/contacts" linkText="Read More →" description="How focused next steps turn strong ideas into meaningful progress." />
+                        <PreviewCard image="images/quick-fixes.png" alt="Team talking through a strategy problem" title="Why Quick Fixes Often Fail" href="#/quick-fixes" linkText="Read More →" description="A better result begins with understanding the real problem." />
+                        <PreviewCard image="images/root-cause.png" alt="Team identifying root causes" title="Finding the Root Cause of Team Challenges" href="#/contacts" linkText="Read More →" description="Move beyond surface-level issues to create real team alignment." />
+                        <PreviewCard image="images/strategy-action.png" alt="Team turning strategy into action" title="Turning Strategy Into Action" href="#/contacts" linkText="Read More →" description="How focused next steps turn strong ideas into meaningful progress." />
                     </div>
                 </div>
             </section>

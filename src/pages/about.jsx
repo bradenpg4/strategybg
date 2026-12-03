@@ -20,12 +20,12 @@ function About() {
                             Meet the Founder
                         </a>
                     </div>
-                    <img src={process.env.PUBLIC_URL + "/images/image-016.jpg"} alt="Founder of The Strategy Bridge Group" />
+                    <img src={process.env.PUBLIC_URL + "/images/hero-discover.png"} alt="Founder of The Strategy Bridge Group" />
                 </div>
             </section>
             <section id="founder" className="founder-biography">
                 <div className="content columns">
-                    <img src={process.env.PUBLIC_URL + "/images/image-010.jpg"} alt="Founder of The Strategy Bridge Group" />
+                    <img src={process.env.PUBLIC_URL + "/images/founder-workspace.png"} alt="Founder of The Strategy Bridge Group" />
                     <div>
                         <p className="eyebrow">
                             Founder Biography
@@ -79,7 +79,7 @@ function About() {
                             </li>
                         </ul>
                     </div>
-                    <img src={process.env.PUBLIC_URL + "/images/image-006.jpg"} alt="Business leader presenting to a team" />
+                    <img src={process.env.PUBLIC_URL + "/images/leadership-workshop.png"} alt="Business leader presenting to a team" />
                 </div>
             </section>
             <section className="about-callout">

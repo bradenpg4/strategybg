@@ -42,12 +42,12 @@ function Insights() {
                         More Insights
                     </h2>
                     <div className="columns insight-grid">
-                        <PreviewCard image="images/image-014.jpg" alt="Team discussing a challenge" title="Finding the Root Cause of Team Challenges" href="#/contacts" linkText="Read More →" category="Leadership" compact />
-                        <PreviewCard image="images/image-014.jpg" alt="Team planning together" title="Turning Strategy Into Action" href="#/contacts" linkText="Read More →" category="Strategy" compact />
-                        <PreviewCard image="images/image-014.jpg" alt="Team reviewing priorities" title="How to Build Better Priorities" href="#/contacts" linkText="Read More →" category="Priorities" compact />
-                        <PreviewCard image="images/image-014.jpg" alt="Team members collaborating" title="Creating Team Alignment" href="#/contacts" linkText="Read More →" category="Teamwork" compact />
-                        <PreviewCard image="images/image-014.jpg" alt="Business team measuring progress" title="Measuring Meaningful Progress" href="#/contacts" linkText="Read More →" category="Performance" compact />
-                        <PreviewCard image="images/image-014.jpg" alt="Leader working with a team" title="Leading Through Organizational Change" href="#/contacts" linkText="Read More →" category="Leadership" compact />
+                        <PreviewCard image="images/root-cause.png" alt="Team discussing a challenge" title="Finding the Root Cause of Team Challenges" href="#/contacts" linkText="Read More →" category="Leadership" compact />
+                        <PreviewCard image="images/strategy-action.png" alt="Team planning together" title="Turning Strategy Into Action" href="#/contacts" linkText="Read More →" category="Strategy" compact />
+                        <PreviewCard image="images/priorities.png" alt="Team reviewing priorities" title="How to Build Better Priorities" href="#/contacts" linkText="Read More →" category="Priorities" compact />
+                        <PreviewCard image="images/team-alignment.png" alt="Team members collaborating" title="Creating Team Alignment" href="#/contacts" linkText="Read More →" category="Teamwork" compact />
+                        <PreviewCard image="images/performance.png" alt="Business team measuring progress" title="Measuring Meaningful Progress" href="#/contacts" linkText="Read More →" category="Performance" compact />
+                        <PreviewCard image="images/change-management.png" alt="Leader working with a team" title="Leading Through Organizational Change" href="#/contacts" linkText="Read More →" category="Leadership" compact />
                     </div>
                 </div>
             </section>
